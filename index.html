@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Happy Birthday, Wiam!</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4ec 0%, #ffe0f0 50%, #fff3e0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Balloons floating animation */
+        .balloon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.5;
+            animation: floatBalloon 14s infinite ease-in-out;
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        .b1 { left: 5%; animation-duration: 16s; animation-delay: 0s; }
+        .b2 { left: 20%; animation-duration: 19s; animation-delay: 2s; }
+        .b3 { left: 40%; animation-duration: 14s; animation-delay: 1s; }
+        .b4 { left: 65%; animation-duration: 18s; animation-delay: 0.5s; }
+        .b5 { left: 85%; animation-duration: 15s; animation-delay: 3s; }
+        .b6 { left: 75%; animation-duration: 20s; animation-delay: 4s; }
+        
+        /* Card container */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 55px;
+            box-shadow: 0 30px 45px rgba(255, 105, 180, 0.25), 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 40px 25px 55px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 200, 210, 0.8);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* Header section */
+        .happy-birthday {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #e91e63, #ff9800, #ffc107);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .name {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #ec407a;
+            margin: 5px 0;
+            text-shadow: 3px 3px 0 #ffe0b5;
+            letter-spacing: 2px;
+        }
+
+        .cake-icon {
+            font-size: 4rem;
+            margin: 10px 0;
+            display: inline-block;
+            animation: bounceCake 2s infinite;
+        }
+
+        @keyframes bounceCake {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Sweet message box */
+        .message-box {
+            background: #fff8f0;
+            border-radius: 45px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            border-right: 8px solid #ffb7c5;
+            border-left: 1px solid #ffe0e7;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .message-text {
+            font-size: 1.35rem;
+            line-height: 1.65;
+            color: #4a2a3a;
+            font-weight: 500;
+        }
+
+        .message-text i {
+            color: #ff6b9d;
+            margin: 0 5px;
+        }
+
+        .hearts {
+            margin: 15px 0 5px;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            color: #ff80ab;
+        }
+
+        /* Small gift/decor */
+        .gift-icon {
+            margin-top: 15px;
+            font-size: 2rem;
+        }
+
+        .btn-wish {
+            background: #ff8aa7;
+            border: none;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            margin: 15px 0 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-wish:hover {
+            background: #f06292;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(240, 98, 146, 0.3);
+        }
+
+        .surprise-note {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            background: #ffefdb;
+            border-radius: 30px;
+            padding: 14px;
+            transition: all 0.3s;
+            border: 1px dashed #ffaa88;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #b35d7e;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 550px) {
+            .happy-birthday { font-size: 2.1rem; }
+            .name { font-size: 3rem; }
+            .message-text { font-size: 1.1rem; }
+            .card { padding: 30px 18px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="balloon-bg">
+    <div class="balloon b1">🎈</div>
+    <div class="balloon b2">🎈🎀</div>
+    <div class="balloon b3">🎈✨</div>
+    <div class="balloon b4">🎈🎂</div>
+    <div class="balloon b5">🎈💖</div>
+    <div class="balloon b6">🎈🌸</div>
+</div>
+
+<div class="card">
+    <div class="happy-birthday">
+        🎉 Happy Birthday 🎉
+    </div>
+    <div class="name">
+        Memo 💫
+    </div>
+    <div class="cake-icon">
+        🎂
+    </div>
+
+    <div class="message-box">
+        <div class="message-text">
+            <i class="fas fa-heart"></i> Dear Memo, <i class="fas fa-heart"></i><br><br>
+            On this special day, I just want you to know how much joy you bring to everyone around you.<br>
+            May your year be filled with endless smiles, beautiful surprises, and all the love you deserve,my Fav Person.<br>
+        </div>
+        <div class="hearts">
+            ❤️ 💛 💚 💙 💜
+        </div>
+    </div>
+
+    <div class="gift-icon">
+        🎁 🎀 🎈
+    </div>
+
+    <button class="btn-wish" id="wishBtn">
+        <i class="fas fa-star"></i> Make a Wish <i class="fas fa-gift"></i>
+    </button>
+
+    <div id="wishMessage" class="surprise-note" style="display: none;">
+        🌟✨🌟✨🌟
+    </div>
+
+    <footer>
+        With all my love & warmest wishes 💕
+    </footer>
+</div>
+
+<script>
+    (function() {
+        const wishButton = document.getElementById('wishBtn');
+        const wishDiv = document.getElementById('wishMessage');
+        
+        // Sweet collection of wishes for Wiam
+        const wishesList = [
+            "✨ May all your dreams come true, Wiam! ✨",
+            "🌸 Wishing you a year full of magic, laughter and success! 🌸",
+            "🎂 You deserve the whole world and more. Stay amazing! 🎂",
+            "💖 Happy Birthday to one of the sweetest souls! 💖",
+            "🌟 May every candle on your cake bring you happiness! 🌟",
+            "🎈 Keep shining like the beautiful star you are! 🎈",
+            "🍭 Wishing you love, health and all the cake you can eat! 🍭"
+        ];
+        
+        // Simple confetti effect
+        function launchMiniConfetti() {
+            const confCount = 80;
+            const container = document.createElement('div');
+            container.style.position = 'fixed';
+            container.style.top = '0';
+            container.style.left = '0';
+            container.style.width = '100%';
+            container.style.height = '100%';
+            container.style.pointerEvents = 'none';
+            container.style.zIndex = '999';
+            document.body.appendChild(container);
+            
+            for(let i = 0; i < confCount; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'absolute';
+                conf.style.width = Math.random() * 7 + 4 + 'px';
+                conf.style.height = Math.random() * 7 + 4 + 'px';
+                conf.style.backgroundColor = `hsl(${Math.random() * 360}, 85%, 65%)`;
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.top = '-20px';
+                conf.style.borderRadius = '50%';
+                conf.style.opacity = '0.9';
+                conf.style.animation = `confettiFall ${Math.random() * 1.8 + 1.2}s linear forwards`;
+                container.appendChild(conf);
+            }
+            
+            // Add keyframe if not exists
+            if (!document.querySelector('#confettiKeyframeStyle')) {
+                const style = document.createElement('style');
+                style.id = 'confettiKeyframeStyle';
+                style.textContent = `
+                    @keyframes confettiFall {
+                        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                        100% { transform: translateY(100vh) rotate(300deg); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            setTimeout(() => {
+                container.remove();
+            }, 2500);
+        }
+        
+        // Play a little "pop" sound (gentle)
+        function playPopSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.value = 860;
+                gain.gain.value = 0.12;
+                osc.start();
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.5);
+                osc.stop(audioCtx.currentTime + 0.4);
+            } catch(e) {
+                console.log("Audio context not supported");
+            }
+        }
+        
+        // Function to show random wish message
+        function showWish() {
+            const randomIndex = Math.floor(Math.random() * wishesList.length);
+            const chosenWish = wishesList[randomIndex];
+            wishDiv.style.display = 'block';
+            wishDiv.innerHTML = `🎉🎂 ${chosenWish} 🎂🎉<br><span style="font-size:0.9rem;">🥳 Happy Birthday, Wiam! 🥳</span>`;
+            launchMiniConfetti();
+            playPopSound();
+            
+            // Slight fade out effect after 5 seconds? no, keep visible but add extra love
+            setTimeout(() => {
+                wishDiv.style.opacity = '0.95';
+            }, 100);
+            // keep visible permanently, but could reset but it's fine
+        }
+        
+        wishButton.addEventListener('click', () => {
+            showWish();
+            // also add a little bounce on button
+            wishButton.style.transform = 'scale(0.97)';
+            setTimeout(() => { wishButton.style.transform = ''; }, 150);
+        });
+        
+        // Automatically show an initial cute message? optional small love.
+        setTimeout(() => {
+            const smallHint = document.createElement('div');
+            smallHint.style.position = 'fixed';
+            smallHint.style.bottom = '20px';
+            smallHint.style.left = '20px';
+            smallHint.style.backgroundColor = '#ffcddc';
+            smallHint.style.padding = '5px 12px';
+            smallHint.style.borderRadius = '30px';
+            smallHint.style.fontSize = '0.8rem';
+            smallHint.style.fontWeight = 'bold';
+            smallHint.style.zIndex = '99';
+            smallHint.innerText = '❤️ Click the button to send a wish! ❤️';
+            document.body.appendChild(smallHint);
+            setTimeout(() => { smallHint.style.opacity = '0'; setTimeout(()=>smallHint.remove(),1000); }, 3000);
+        }, 500);
+    })();
+</script>
+</body>
+</html>
